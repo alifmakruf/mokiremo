@@ -1,0 +1,163 @@
+=====================================================================
+STRUKTUR SCENE VIDEO - v2
+=====================================================================
+Dipakai bersama aturan.txt. Agent WAJIB mengisi storyboard (bagian 3) untuk
+setiap scene SEBELUM menulis kode.
+
+Catatan: durasi di bawah adalah rentang acuan, sesuaikan dengan isi topic.txt.
+Semua gerak, kamera, dan transisi mengikuti aturan.txt.
+
+
+---------------------------------------------------------------------
+1. STRUKTUR PROMOSI PRODUK (default)
+---------------------------------------------------------------------
+Pengembangan dari 5 scene awal, ditambah HOOK di depan dan CTA di akhir
+agar penonton tertarik sejak detik pertama dan tahu langkah selanjutnya.
+
+SCENE 0 - HOOK (2-4 detik)
+  Pertanyaan penonton : "Kenapa saya harus peduli?"
+  Isi     : satu pernyataan/pertanyaan kuat tentang masalah atau hasil akhir.
+  Visual  : kejutan visual (zoom cepat, kata besar, potongan hasil produk).
+  Kamera  : push-in cepat lalu melambat.
+  Catatan : tanpa logo panjang, langsung ke inti.
+
+SCENE 1 - PERKENALAN PRODUK (4-7 detik)
+  Pertanyaan penonton : "Ini produk apa?"
+  Isi     : nama produk + satu kalimat deskripsi (maks 7 kata).
+  Visual  : mockup produk sebagai hero (>= 40% area), logo muncul elegan.
+  Kamera  : pull-out pelan memperlihatkan produk utuh.
+  Catatan : singkat dan jelas.
+
+SCENE 2 - FUNGSI UTAMA (6-9 detik)
+  Pertanyaan penonton : "Produk ini gunanya untuk apa?"
+  Isi     : satu fungsi utama, ditunjukkan lewat demo/animasi alur kerja
+            singkat (input > proses > hasil).
+  Visual  : ilustrasi/mockup yang bergerak menunjukkan fungsi, bukan hanya
+            teks.
+  Kamera  : pan mengikuti alur input ke hasil.
+  Catatan : tunjukkan, jangan hanya ceritakan.
+
+SCENE 3 - FITUR UNGGULAN (3 fitur x 4-6 detik)
+  Pertanyaan penonton : "Apa keunggulannya?"
+  Isi     : maksimal 3 fitur. Setiap fitur = ikon/visual + judul pendek +
+            satu baris manfaat (bukan istilah teknis).
+  Visual  : card dinamis berbeda ukuran/posisi, masuk bertahap satu per satu.
+  Kamera  : berpindah fokus ke setiap fitur saat muncul (delay 4-10 frame).
+  Catatan : fitur terpenting paling besar dan ditampilkan paling lama.
+
+SCENE 4 - MASALAH vs SOLUSI (6-9 detik)
+  Pertanyaan penonton : "Masalah apa yang diselesaikan?"
+  Isi     : tampilkan masalah nyata (sebelum), lalu produk menjawabnya
+            (sesudah). Pasangkan tiap masalah dengan solusi spesifik.
+  Visual  : split/comparison. Sisi "sebelum" lebih redup/berantakan, sisi
+            "sesudah" cerah dan rapi. Bisa slider before/after.
+  Kamera  : bergeser dari sisi masalah ke sisi solusi.
+  Catatan : gunakan angka/bukti bila ada (misal "3x lebih cepat").
+
+SCENE 5 - HASIL POSITIF (5-8 detik)
+  Pertanyaan penonton : "Apa hasil yang saya dapat?"
+  Isi     : hasil nyata: angka count-up, testimoni singkat, atau dashboard
+            yang menunjukkan perbaikan.
+  Visual  : klimaks visual: glow lebih terang, elemen naik, warna aksen
+            dominan.
+  Kamera  : pull-out lega, terasa "lega dan puas".
+  Catatan : emosi positif, bukti bukan klaim kosong.
+
+SCENE 6 - PENUTUP / CTA (3-5 detik)
+  Pertanyaan penonton : "Sekarang saya harus apa?"
+  Isi     : nama produk, tagline, ajakan aksi (link/nama/QR).
+  Visual  : logo + CTA besar dan bersih, background tenang.
+  Kamera  : drift sangat pelan, lalu fade out halus.
+
+
+---------------------------------------------------------------------
+2. STRUKTUR TIPE VIDEO LAIN
+---------------------------------------------------------------------
+2A. EDUKASI
+  0. Hook pertanyaan   : pertanyaan yang ingin dijawab video ini.
+  1. Konsep dari nol   : definisi satu kalimat + analogi sehari-hari.
+  2. Bagian-bagian     : komponen utama, muncul satu per satu dengan label.
+  3. Cara kerja        : langkah 1-2-3 bertahap (diagram beranimasi).
+  4. Contoh nyata      : penerapan di kehidupan/proyek nyata.
+  5. Kesalahan umum    : 1-3 salah kaprah + yang benar.
+  6. Rangkuman         : 3 poin kunci + ajakan belajar lanjutan.
+  Aturan tambahan: satu konsep per scene, hold lebih lama, tiap istilah baru
+  dijelaskan saat pertama muncul.
+
+2B. REVIEW PRODUK
+  0. Hook + verdict singkat : kesan awal dan skor/kesimpulan kilat.
+  1. Gambaran produk        : spesifikasi inti sekilas.
+  2. Kelebihan              : satu scene per kelebihan besar + bukti.
+  3. Kekurangan             : jujur, dengan penjelasan dampaknya.
+  4. Perbandingan           : dengan produk/alternatif sejenis.
+  5. Verdict                : skor, cocok untuk siapa, tidak cocok untuk siapa.
+  Aturan tambahan: kelebihan dan kekurangan diberi bobot visual setara agar
+  terkesan adil dan meyakinkan.
+
+
+---------------------------------------------------------------------
+3. TEMPLATE STORYBOARD (isi untuk SETIAP scene)
+---------------------------------------------------------------------
+Scene            : [nomor + nama]
+Durasi           : [detik] (= [frame] pada 60fps)
+Pertanyaan       : [pertanyaan penonton yang dijawab scene ini]
+Teks/Narasi      : [teks persis, maks 7 kata per headline]
+Elemen utama     : [1 elemen dominan]
+Elemen pendukung : [maks 3]
+Urutan kemunculan: [1 > 2 > 3 dengan jeda frame dan durasi masuk BERBEDA]
+Gerak objek      : [spring config / easing tiap elemen, anticipation,
+                    overshoot, micro-motion]
+Kamera           : [jenis gerak, arah, besaran zoom/pan, kapan "menyusul"]
+Background       : [bagaimana background bereaksi terhadap konten scene ini]
+Card/layout      : [ukuran dan posisi tiap card, dibuat berbeda]
+Transisi masuk   : [dari pustaka, harus unik / kontinuitas]
+Transisi keluar  : [dari pustaka, harus unik / kontinuitas]
+Tes 3 detik      : [apa yang dipahami penonton jika freeze di tengah scene]
+
+
+---------------------------------------------------------------------
+4. PUSTAKA TRANSISI (pakai maksimal 1x per video)
+---------------------------------------------------------------------
+No  Nama                      Cocok untuk
+01  Zoom-through              masuk lebih dalam ke detail / ke layar device
+02  Whip pan + motion blur    perpindahan cepat, energi tinggi
+03  Circle mask reveal        scene baru "tumbuh" dari satu elemen/tombol
+04  Shared element morph      elemen yang sama berubah bentuk jadi elemen baru
+05  Diagonal slice wipe       pergantian topik tegas
+06  RGB split / glitch ringan tema teknologi, masalah/error
+07  3D fold / page flip       urutan langkah atau perubahan "halaman"
+08  Liquid / ink morph        tema organik, kreatif, lifestyle
+09  Light sweep / flash       klimaks, hasil positif
+10  3D cube / card rotate     perbandingan dua sisi
+11  Particle dissolve         elemen pecah jadi partikel jadi scene berikut
+12  Split screen slide        before/after, perbandingan
+13  Camera tilt-down          pindah ke bagian bawah / lanjutan
+14  Frost / blur wipe         transisi halus, tema dingin/premium
+15  Typography mask reveal    kata besar jadi jendela ke scene berikut
+
+Boleh membuat transisi custom baru selama berbeda dari daftar yang sudah
+dipakai di video yang sama.
+
+
+---------------------------------------------------------------------
+5. LOG TRANSISI (isi agar tidak ada yang berulang)
+---------------------------------------------------------------------
+Scene 0 > 1 : ______________________
+Scene 1 > 2 : ______________________
+Scene 2 > 3 : ______________________
+Scene 3 > 4 : ______________________
+Scene 4 > 5 : ______________________
+Scene 5 > 6 : ______________________
+(Jika scene berikutnya melanjutkan isi scene sebelumnya, tulis
+ "KONTINUITAS" + alasannya.)
+
+
+---------------------------------------------------------------------
+6. VARIASI GAYA GERAK ANTAR SCENE (acuan)
+---------------------------------------------------------------------
+Bergantian agar tidak monoton:
+  Energik   : spring kaku (stiffness tinggi), durasi masuk 0.35-0.5 detik
+  Elegan    : spring lembut (damping tinggi), durasi 0.8-1.2 detik
+  Playful   : overshoot besar 8-12%, rotasi kecil, bounce
+  Dramatis  : gerak lambat, zoom pelan, kontras cahaya tinggi
+Setiap scene memilih satu gaya dominan; scene bersebelahan tidak boleh sama.

@@ -1,0 +1,274 @@
+=====================================================================
+ATURAN PRODUKSI VIDEO MOTION GRAPHIC (REMOTION) - v2
+=====================================================================
+Target kualitas : setara motion graphic profesional (level After Effects).
+Berlaku untuk   : semua video di project ini, dibuat oleh manusia maupun AI/agent.
+Semua aturan di bawah bersifat TERUKUR. Jika ada angka, angka itu adalah batasnya.
+
+PRIORITAS jika ada aturan yang bertabrakan:
+  Kejelasan  >  Kehalusan (60fps)  >  Estetika  >  Efek tambahan
+
+
+---------------------------------------------------------------------
+A. SPESIFIKASI TEKNIS
+---------------------------------------------------------------------
+A1. Resolusi minimal 1920x1080, landscape 16:9 (desktop/YouTube).
+    Untuk hasil lebih tajam render dengan --scale 2 (3840x2160).
+A2. WAJIB 60 fps. Tulis durasi dalam DETIK lalu konversi: frame = detik * fps.
+    Jangan hardcode angka frame; pakai fps dari useVideoConfig().
+A3. Output H.264 mp4, CRF 16-18. Audio AAC 320kbps (jika ada audio).
+A4. Safe area: margin 96px kiri/kanan dan 64px atas/bawah. Teks dan elemen
+    penting tidak boleh keluar dari area ini.
+A5. Render harus deterministik. DILARANG Math.random(), Date.now().
+    Gunakan random("seed") dari Remotion.
+A6. DILARANG CSS transition, CSS animation, setInterval, setTimeout.
+    Semua gerak harus dihitung dari useCurrentFrame() memakai spring() /
+    interpolate().
+A7. Performa (agar preview dan render tetap 60fps):
+    - Hindari blur > 40px pada banyak elemen sekaligus.
+    - Maks 3 layer box-shadow/filter per elemen.
+    - Pakai <Img> dan <OffthreadVideo> dari Remotion, bukan <img>/<video>.
+    - Pakai premountFor pada <Sequence> agar tidak ada stutter saat scene mulai.
+    - Kompres aset (gambar < 2MB, video di public/ sudah di-encode ringan).
+A8. Struktur kode: satu tema (theme.ts) berisi warna, font, spring config,
+    ukuran. Semua scene memakai tema yang sama. Tidak ada warna/angka acak
+    yang ditulis berulang di tiap scene.
+
+
+---------------------------------------------------------------------
+B. WARNA (nyaman di layar IPS dan AMOLED)
+---------------------------------------------------------------------
+B1. Aturan 60-30-10: 60% warna dasar, 30% warna sekunder, 10% aksen.
+B2. Maks 1 warna aksen utama + 1 aksen pendukung. Gradien memakai dua hue
+    yang bertetangga (bukan dua warna yang bertabrakan).
+B3. Untuk AMOLED:
+    - Dasar gelap memakai #05060A - #0B0D14, bukan #000 murni, agar gradien
+      tidak banding dan tidak terlihat "lubang hitam".
+    - Hindari putih murni #FFF di area luas (silau). Pakai #F2F4F8 / #E8ECF4.
+B4. Untuk IPS: hindari neon jenuh penuh (saturasi > 90%) di area luas.
+    Aksen jenuh hanya untuk elemen kecil / glow tipis.
+B5. Tambahkan grain/noise 2-4% opacity di seluruh frame untuk menghilangkan
+    color banding pada gradien.
+B6. Kontras teks vs latar minimal 4.5:1 (teks judul besar minimal 3:1).
+B7. Setiap scene boleh bergeser warna latar (hue shift max 20 derajat) agar
+    video terasa hidup, tetapi tetap dalam satu palet.
+
+
+---------------------------------------------------------------------
+C. TIPOGRAFI
+---------------------------------------------------------------------
+C1. Maks 2 font (display + body). Muat lewat @remotion/google-fonts dan
+    pastikan sudah termuat sebelum render.
+C2. Ukuran minimum di 1080p:
+      Judul 96-160px | Subjudul 56-72px | Body 40px | Caption 32px
+    Tidak ada teks di bawah 32px.
+C3. Satu scene = satu ide utama. Headline maks 7 kata. Maks 3 elemen teks
+    per scene.
+C4. Waktu tampil teks: minimal 0.35 detik per kata, dan minimal 1.8 detik per
+    blok teks. Teks harus selesai masuk, tertahan cukup untuk dibaca, baru
+    keluar.
+C5. Animasi teks per kata/huruf dengan stagger 2-5 frame (reveal dengan mask,
+    slide + fade, atau blur-to-sharp). Bukan sekadar fade statis.
+
+
+---------------------------------------------------------------------
+D. GERAK OBJEK (MOTION)
+---------------------------------------------------------------------
+D1. Gerak objek utama memakai spring() dengan konfigurasi bervariasi
+    (damping, stiffness, mass). Gerak kamera/parallax memakai interpolate()
+    dengan Easing.bezier. DILARANG gerak linear untuk objek utama.
+D2. Terapkan prinsip animasi:
+    - Anticipation : tarik mundur kecil sebelum bergerak maju.
+    - Overshoot    : melewati target 3-8% lalu settle.
+    - Follow-through & overlapping : bagian objek tidak berhenti bersamaan.
+    - Slow in / slow out.
+D3. Stagger: elemen dalam satu grup masuk berurutan dengan jeda 3-8 frame,
+    urutan mengikuti prioritas baca (kiri-atas ke kanan-bawah atau sesuai
+    alur cerita).
+D4. KECEPATAN HARUS DINAMIS. Durasi masuk tiap elemen berbeda dalam rentang
+    0.35-1.2 detik. Elemen penting: lebih besar dan lebih lambat/dramatis.
+    Elemen pendukung: lebih kecil dan lebih cepat. Tidak boleh dua elemen
+    bersebelahan memakai konfigurasi spring/easing yang identik.
+D5. Tidak ada frame yang benar-benar diam. Elemen yang tampil > 1.5 detik
+    wajib punya micro-motion: float 4-12px, rotasi <= 2 derajat, atau scale
+    breathing 1-2%.
+D6. Gerak cepat diberi motion blur (@remotion/motion-blur). Gerak lambat tidak
+    perlu.
+D7. Objek bergaya 3D: perspective, rotasi halus sumbu X/Y, bayangan
+    kedalaman, rim light/refleksi tipis. Pakai @remotion/three bila perlu.
+D8. Elemen keluar TIDAK boleh sekadar menghilang. Keluar dengan gerak yang
+    mengarah ke scene berikutnya (misalnya tersedot ke arah kamera, geser ke
+    arah transisi).
+D9. Data dan ikon:
+    - Angka memakai count-up.
+    - Garis/grafik memakai draw-on (stroke-dashoffset).
+    - Gambar memakai mask reveal (clip-path / shape mask).
+D10. Bentuk dan ikon dekoratif tidak boleh hanya "muncul"; harus morph,
+     draw-on, atau scale-pop dengan overshoot.
+
+
+---------------------------------------------------------------------
+E. KAMERA VIRTUAL
+---------------------------------------------------------------------
+E1. Setiap scene dibungkus komponen <Camera> (virtual camera) yang mengatur
+    translate, zoom, rotasi halus, dan perspective untuk seluruh isi scene.
+E2. Kamera tidak pernah statis: minimal zoom 3-8% atau pan 40-120px selama
+    scene berlangsung.
+E3. Kamera MENGIKUTI konten. Konten muncul bertahap, jadi kamera berpindah
+    fokus ke elemen yang baru muncul, dengan delay 4-10 frame setelah elemen
+    mulai masuk (kamera "menyusul", terasa natural, bukan robotik).
+E4. Gerak kamera bervariasi antar scene: push-in, pull-out, pan kiri/kanan,
+    tilt, orbit tipis. Dua scene berurutan tidak boleh memakai gerak kamera
+    yang sama.
+E5. Parallax: layer latar bergerak 20-40% dari kecepatan konten, layer depan
+    120-160%.
+E6. Depth of field simulasi: elemen yang tidak menjadi fokus diberi blur 2-6px
+    dan opacity turun sedikit.
+E7. Pada akhir scene kamera sudah mulai "bersiap" menuju transisi (zoom/pan
+    searah transisi), bukan berhenti lalu mendadak berpindah.
+
+
+---------------------------------------------------------------------
+F. BACKGROUND
+---------------------------------------------------------------------
+F1. Background berlapis minimal 3 layer:
+      (1) base gradient  (2) tekstur/pola/grid  (3) partikel atau bentuk
+F2. Background HARUS interaktif dengan konten:
+    - Glow muncul di belakang elemen yang sedang aktif.
+    - Warna aksen bergeser mengikuti topik scene.
+    - Partikel/garis bereaksi (tertarik, menyebar, bergelombang) saat elemen
+      masuk atau saat transisi.
+    - Parallax mengikuti kamera.
+F3. Moving line / moving grid: ketebalan MAKS 0.5px, opacity 0.06-0.12,
+    gerak pelan. Tidak boleh mencolok.
+F4. Backdrop, blur, glow: halus, opacity rendah, tepi lembut (gradient
+    falloff). Tidak boleh mengalahkan konten.
+F5. Partikel: maks sekitar 60 elemen, ukuran dan kecepatan beragam, seed tetap.
+F6. Area di belakang teks harus tenang (kontras terjaga). Background tidak
+    boleh polos, tetapi juga tidak boleh bersaing dengan teks.
+
+
+---------------------------------------------------------------------
+G. CARD DAN LAYOUT
+---------------------------------------------------------------------
+G1. Card tidak kaku: ukuran, rasio, radius, dan posisi berbeda dari card di
+    sebelahnya. Boleh offset vertikal, rotasi <= 3 derajat, dan overlap
+    sedikit. Ukuran card dinamis sesuai bobot isi.
+G2. Gaya card satu sistem (glass, soft solid, atau outline). Jangan campur
+    acak. Variasi hanya pada ukuran/posisi/gerak.
+G3. Layout asimetris tapi seimbang. Pakai grid 12 kolom sebagai dasar lalu
+    pecah dengan sengaja. Hirarki jelas: 1 elemen dominan (>= 40% area
+    visual), elemen pendukung, lalu detail.
+G4. Whitespace minimal 20% area scene.
+G5. Mockup produk (phone/tablet/laptop): bayangan, rim light, refleksi tipis,
+    dan gerak 3D halus. Jangan tampil flat dan diam.
+
+
+---------------------------------------------------------------------
+H. TRANSISI ANTAR SCENE
+---------------------------------------------------------------------
+H1. Transisi antar scene TIDAK BOLEH sama. Setiap jenis transisi dipakai
+    maksimal 1x per video. Pilih dari pustaka di scene.txt dan catat di
+    tabel Log Transisi.
+H2. PENGECUALIAN: jika scene berikutnya melanjutkan isi scene sebelumnya yang
+    belum lengkap, gunakan kontinuitas (shared element, match cut, kamera
+    lanjut) tanpa transisi baru.
+H3. Durasi transisi 0.5-1.1 detik dengan overlap: scene baru mulai 8-20 frame
+    sebelum scene lama selesai.
+H4. Transisi harus bermakna (zoom-in untuk "lebih detail", split/wipe untuk
+    perbandingan, flash untuk hasil/klimaks), bukan sekadar hiasan.
+H5. Gunakan @remotion/transitions (TransitionSeries) atau transisi custom.
+
+
+---------------------------------------------------------------------
+I. KEJELASAN KE PENONTON
+---------------------------------------------------------------------
+I1. Setiap scene menjawab SATU pertanyaan penonton. Tulis pertanyaan itu di
+    storyboard.
+I2. Tes 3 detik: jika video dihentikan di frame mana pun, penonton bisa
+    menjawab "ini sedang membahas apa?".
+I3. Fokus tunggal: pada satu saat hanya 1 elemen yang bergerak paling
+    mencolok, sisanya mendukung.
+I4. Maks 3 informasi baru dalam 2 detik.
+I5. Istilah teknis dijelaskan saat pertama kali muncul (pakai analogi/visual).
+I6. Beri jeda (hold) 0.4-0.8 detik setelah informasi penting sebelum lanjut.
+I7. Visual harus menjelaskan, bukan menghias: setiap objek di layar punya
+    alasan (menunjukkan fungsi, data, atau emosi).
+
+
+---------------------------------------------------------------------
+J. AUDIO (opsional, jika dipakai)
+---------------------------------------------------------------------
+J1. Musik latar sekitar -18 s/d -22 LUFS di bawah narasi, dengan fade in/out.
+J2. SFX halus dan selaras gerak (whoosh transisi, pop elemen, tick angka).
+    SFX tidak berbunyi terus-menerus.
+J3. Sinkronkan perubahan scene dengan beat musik bila memungkinkan.
+
+
+---------------------------------------------------------------------
+K. TIPE VIDEO
+---------------------------------------------------------------------
+K1. PROMOSI PRODUK
+    - Jelas fungsi dan keunggulan produk, bukan sekadar tampilan bagus.
+    - Struktur: Hook > Perkenalan > Fungsi > Fitur unggulan > Masalah vs
+      solusi > Hasil positif > CTA.
+    - Ritme energik, visual hero produk selalu menjadi pusat perhatian.
+    - Durasi ideal 45-90 detik.
+K2. EDUKASI
+    - Utamakan kejelasan: orang yang belum paham sama sekali harus paham.
+    - Dari sederhana ke kompleks. Satu konsep per scene. Gunakan analogi,
+      diagram bertahap, dan contoh nyata.
+    - Ritme lebih tenang, hold lebih lama (I6 diperpanjang sampai 1.2 detik),
+      rangkuman di akhir.
+    - Durasi mengikuti materi, tetapi tiap scene maks 25 detik.
+K3. REVIEW PRODUK
+    - Utamakan kejelasan kelebihan DAN kekurangan agar meyakinkan dan jujur.
+    - Tampilkan bukti (spesifikasi, angka, demo) untuk tiap klaim.
+    - Akhiri dengan verdict + "cocok untuk siapa / tidak cocok untuk siapa".
+
+
+---------------------------------------------------------------------
+L. ALUR KERJA AGENT/AI (wajib diikuti urut)
+---------------------------------------------------------------------
+1. Baca topic.txt (topik/produk), aturan.txt, scene.txt, dan seluruh gambar
+   di folder referensi.
+2. Tulis STORYBOARD dulu (tabel scene sesuai template di scene.txt) sebelum
+   menulis kode. Tentukan tipe video (K1/K2/K3).
+3. Siapkan fondasi: theme.ts, <Camera>, <Background>, helper spring config,
+   daftar transisi.
+4. Implementasi scene satu per satu. Jangan menyalin gerak/transisi scene
+   sebelumnya.
+5. Preview di Remotion Studio, jalankan Checklist QA (bagian M).
+6. Perbaiki semua yang gagal checklist, baru render.
+
+
+---------------------------------------------------------------------
+M. CHECKLIST QA SEBELUM RENDER
+---------------------------------------------------------------------
+[ ] 1920x1080, 60fps, durasi sesuai storyboard
+[ ] Tidak ada teks < 32px dan tidak ada elemen keluar safe area
+[ ] Kontras teks >= 4.5:1, tidak ada putih murni/neon luas
+[ ] Tidak ada frame diam (semua elemen punya micro-motion)
+[ ] Kamera bergerak di setiap scene dan gerak kamera tiap scene berbeda
+[ ] Kamera mengikuti urutan kemunculan konten
+[ ] Background 3 layer, interaktif dengan konten, garis <= 0.5px
+[ ] Card beragam ukuran, tidak ada dua card bersebelahan yang identik
+[ ] Kecepatan animasi bervariasi (tidak semua durasi/spring sama)
+[ ] Tiap transisi unik (cek Log Transisi), kecuali kasus kontinuitas H2
+[ ] Tes 3 detik lolos di setiap scene
+[ ] Tidak ada Math.random / Date.now / CSS animation
+[ ] Preview lancar tanpa stutter
+
+
+---------------------------------------------------------------------
+N. LARANGAN (ANTI-PATTERN)
+---------------------------------------------------------------------
+- Fade-in saja untuk semua elemen.
+- Semua elemen masuk bersamaan dengan durasi yang sama.
+- Semua card sama ukuran dan sejajar kaku seperti tabel.
+- Background polos atau grid tebal yang mencolok.
+- Kamera diam sepanjang scene.
+- Transisi yang sama diulang di banyak scene.
+- Teks panjang berbentuk paragraf.
+- Warna terlalu banyak, neon penuh, atau putih menyilaukan.
+- Efek berlebihan yang mengalihkan perhatian dari isi (kejelasan tetap utama).

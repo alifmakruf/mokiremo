@@ -1,0 +1,223 @@
+PRODUCT REQUIREMENTS 
+DOCUMENT (PRD) 
+Modul POS — Kasir & Pemesanan Sales 
+Ringkasan Produk  
+Modul Point of Sale (POS) dikembangkan untuk mendukung proses penjualan pada toko 
+furniture melalui dua peran utama, yaitu Sales dan Kasir. Sales mendampingi pelanggan 
+selama memilih barang, mencatat barang dan kuantitas yang dipesan, memasukkan data 
+pelanggan, lalu mengirimkan pesanan ke sistem. Kasir mencari pesanan berdasarkan nama 
+atau nomor telepon pelanggan, memeriksa detail pesanan, dan memproses pembayaran tanpa 
+perlu memasukkan ulang barang. 
+Sistem menghubungkan proses pemesanan dan pembayaran agar data barang, pelanggan, 
+total pesanan, serta status pembayaran tercatat secara konsisten. Implementasi perlu 
+menyesuaikan database, backend, frontend, data barang, dan mekanisme stok yang telah 
+tersedia pada aplikasi. 
+1.1 Tujuan  
+● Memudahkan sales mencatat barang yang dipilih pelanggan selama proses 
+pendampingan di toko. 
+● Menghubungkan pesanan yang dibuat sales dengan halaman pembayaran kasir. 
+● Mempercepat proses pembayaran dengan menyediakan detail pesanan yang sudah 
+dibuat. 
+● Mengurangi kesalahan akibat input ulang barang oleh kasir. 
+● Menghitung total pembayaran dan kembalian secara akurat. 
+● Memastikan status pesanan, pembayaran, dan stok tercatat sesuai aturan bisnis yang 
+disepakati. 
+1.2 Target Pengguna  
+A. Sales. Mendampingi pelanggan, mencari dan memilih barang, menentukan kuantitas, 
+mengisi data pelanggan, memeriksa ringkasan pesanan, serta membuat dan 
+mengirimkan pesanan ke kasir 
+B. Kasir. Mencari pesanan berdasarkan nama atau nomor telepon pelanggan, memastikan 
+pesanan yang dipilih benar, memeriksa detail pesanan, memproses pembayaran, dan 
+memastikan status pembayaran diperbarui 
+1.3 Indikator keberhasilan  
+● Sales dapat membuat pesanan berdasarkan barang yang dipilih pelanggan. 
+● Pesanan yang dikirim sales dapat ditemukan oleh kasir. 
+● Kasir dapat memproses pembayaran tanpa memasukkan ulang barang. 
+● Sistem menampilkan detail pesanan dan menghitung total serta kembalian dengan 
+benar. 
+● Status pembayaran diperbarui setelah pembayaran berhasil dikonfirmasi. 
+● Sistem mencegah pesanan yang sama diproses sebagai pembayaran berhasil lebih dari 
+satu kali. 
+● Tampilan setiap peran memprioritaskan fungsi yang dibutuhkan. 
+RUANG LINGKUP  
+2.1. Kebutuhan functional  
+● FR-01 — Pencarian Barang oleh Sales. Sistem menyediakan fitur pencarian barang 
+berdasarkan nama, kode barang, atau SKU menggunakan data barang yang tersedia. 
+● FR-02 — Pembuatan Pesanan oleh Sales. Sistem memungkinkan sales memilih 
+barang, menentukan kuantitas, dan menambahkan barang ke dalam pesanan 
+pelanggan. 
+● FR-03 — Ringkasan Pesanan. Sistem menampilkan nama barang, harga satuan, 
+kuantitas, subtotal setiap barang, dan total pesanan sebelum pesanan dikirim ke kasir. 
+● FR-04 — Data Pelanggan dan Pengiriman Pesanan. Sistem memungkinkan sales 
+memasukkan nama dan nomor telepon pelanggan, menyimpan pesanan, dan 
+mengirimkannya agar dapat ditemukan kasir. Setiap pesanan harus memiliki nomor atau 
+identitas unik. 
+● FR-05 — Pencarian Pesanan oleh Kasir. Sistem menyediakan pencarian pesanan 
+berdasarkan nama atau nomor telepon pelanggan. Hasil pencarian menampilkan nomor 
+pesanan, tanggal pembuatan, total, dan status pembayaran. 
+● FR-06 — Detail Pesanan untuk Pembayaran. Sistem menampilkan detail barang dan 
+total pesanan yang dibuat sales. Kasir tidak perlu memasukkan ulang barang dan dapat 
+memeriksa detail pesanan sebelum pembayaran. 
+● FR-07 — Pembayaran. Sistem menyediakan fitur untuk memproses pembayaran atas 
+pesanan yang belum dibayar. Metode tunai dapat menjadi pilihan default pada versi 
+awal. Untuk pembayaran tunai, sistem menyediakan kolom nominal uang yang diterima. 
+● FR-08 — Perhitungan Kembalian. Sistem menghitung kembalian berdasarkan nominal 
+uang yang diterima dan total pembayaran. Pembayaran tunai tidak dapat diselesaikan 
+apabila uang yang diterima kurang dari total. 
+● FR-09 — Penyimpanan Pembayaran dan Pembaruan Status. Sistem menyimpan 
+data pembayaran setelah dikonfirmasi backend. Setelah berhasil, status pesanan 
+diperbarui menjadi Lunas dan dapat dilihat oleh sales maupun kasir. 
+● FR-10 — Pembaruan atau Penahanan Stok. Sistem memperbarui atau menahan stok 
+sesuai aturan bisnis yang disepakati. Mekanisme stok dikoordinasikan dengan tim 
+backend. 
+● FR-11 — Ringkasan Pembayaran Berhasil. Sistem menampilkan nomor transaksi, 
+nomor pesanan, nama pelanggan, total pembayaran, metode pembayaran, serta 
+nominal uang dan kembalian jika tunai. 
+● FR-12 — Validasi Status dan Pencegahan Pembayaran Ganda. Sistem mencegah 
+pesanan yang sudah lunas atau dibatalkan diproses kembali. Sistem juga mencegah 
+pembayaran yang sama tersimpan lebih dari satu kali akibat permintaan berulang. 
+ALUR  
+3.1 Alur sales dan kasir yang diusulkan 
+A. Alur Sales  
+● Sales mendampingi pelanggan selama memilih barang di toko. 
+● Sales mencari dan memilih barang melalui sistem berdasarkan data barang yang 
+tersedia. 
+● Sales memasukkan barang yang dipilih pelanggan ke dalam pesanan, termasuk jumlah 
+barang. 
+● Sistem menampilkan nama barang, harga satuan, kuantitas, subtotal, dan total pesanan. 
+● Sales memasukkan atau memilih data pelanggan, minimal nama dan nomor telepon, 
+agar pesanan dapat ditemukan kasir. 
+● Sales memeriksa detail pesanan, kemudian menyimpan dan mengirim pesanan ke 
+sistem kasir. 
+● Sistem memberikan nomor pesanan unik dan menampilkan status awal, misalnya 
+Menunggu Pembayaran. 
+B. Alur Kasir 
+● Kasir membuka halaman pencarian pesanan. 
+● Kasir mencari pesanan berdasarkan nama atau nomor telepon pelanggan. 
+● Sistem menampilkan pesanan yang cocok, termasuk nomor pesanan, tanggal, total, dan 
+status pembayaran. 
+● Kasir memilih pesanan yang benar dan memeriksa identitas pelanggan serta detail 
+barang. 
+● Kasir memproses pembayaran berdasarkan pesanan yang dibuat sales tanpa 
+memasukkan ulang barang. 
+● Sistem menampilkan metode pembayaran yang tersedia. Untuk versi awal, tunai dapat 
+menjadi pilihan default. 
+● Jika menggunakan tunai, kasir memasukkan nominal uang yang diterima dan sistem 
+menghitung kembalian otomatis. 
+● Setelah pembayaran valid dan dikonfirmasi, sistem menyimpan pembayaran serta 
+memperbarui status pesanan menjadi Lunas. 
+● Sistem menampilkan konfirmasi pembayaran berhasil, nomor transaksi, total 
+pembayaran, dan kembalian jika ada. 
+C.  Integrasi sales dan kasir  
+Pesanan yang dibuat sales harus dapat diakses kasir melalui sistem yang sama. Kasir 
+hanya memproses pesanan yang telah dikirim sales dan masih memenuhi syarat untuk 
+dibayar. Setelah pembayaran berhasil, status pesanan diperbarui dan perubahan 
+tersebut dapat dilihat oleh sales maupun kasir. Sistem harus mencegah pesanan yang 
+sama dibayar lebih dari satu kali.  
+3.2 Aturan yang Perlu Dikonfirmasi 
+● Stok Barang Bagaimana sistem memvalidasi ketersediaan stok saat barang 
+ditambahkan ke keranjang dan saat transaksi diselesaikan? Pada tahap mana stok 
+barang akan dikurangi? 
+● Harga Barang Apakah harga barang selalu mengikuti harga terbaru dari backend, atau 
+harga saat transaksi dibuat akan disimpan sebagai snapshot agar tidak berubah 
+meskipun harga barang diperbarui? 
+● Pembayaran Apakah versi awal sistem hanya mendukung pembayaran tunai? Apakah 
+nominal uang yang diterima harus sama dengan atau lebih besar dari total transaksi 
+agar pembayaran dapat diselesaikan? 
+● Pembatalan Transaksi Bagaimana mekanisme pembatalan transaksi sebelum dan 
+sesudah pembayaran berhasil? Jika transaksi dibatalkan setelah pembayaran, apakah 
+stok barang harus dikembalikan secara otomatis? 
+● Transaksi Sales Bagaimana pesanan yang dibuat oleh sales mempengaruhi stok 
+barang? Apakah stok langsung dikurangi ketika pesanan dibuat, ditahan sementara, 
+atau baru dikurangi ketika pesanan dipenuhi? 
+● Data Pelanggan Apakah data pelanggan wajib diisi untuk transaksi sales dan bersifat 
+opsional untuk transaksi kasir? 
+● Struk Transaksi Apakah sistem perlu menyediakan fitur cetak struk, unduh struk dalam 
+format digital, atau cukup menampilkan halaman konfirmasi transaksi berhasil? 
+3.3 Layar Utama 
+Antarmuka POS dibagi berdasarkan dua peran pengguna, yaitu Sales dan Kasir. Setiap peran 
+memiliki halaman yang mendukung tanggung jawab masing-masing. 
+Screen 1 — Sales: Pemilihan Barang dan Pembuatan Pesanan 
+● Pencarian barang berdasarkan nama, kode barang, atau SKU. 
+● Daftar barang yang menampilkan nama, gambar jika tersedia, harga, dan informasi stok. 
+● Fitur memilih barang dan menentukan kuantitas. 
+● Ringkasan pesanan berisi barang, harga satuan, kuantitas, subtotal, dan total. 
+● Formulir data pelanggan berupa nama dan nomor telepon. 
+● Tombol menyimpan dan mengirim pesanan ke kasir. 
+● Nomor pesanan dan status setelah pesanan berhasil dibuat. 
+Screen 2 — Sales: Detail dan Status Pesanan 
+● Nomor pesanan serta nama dan nomor telepon pelanggan. 
+● Daftar barang, kuantitas, dan total pesanan. 
+● Status pesanan, seperti Menunggu Pembayaran, Lunas, atau Dibatalkan. 
+● Informasi bahwa pesanan telah tersedia untuk diproses kasir. 
+● Jika diizinkan aturan bisnis, kontrol untuk mengubah atau membatalkan pesanan. 
+Screen 3 — Kasir: Pencarian Pesanan Pelanggan 
+● Kolom pencarian berdasarkan nama atau nomor telepon pelanggan. 
+● Daftar hasil berisi nama pelanggan, nomor pesanan, tanggal pembuatan, total, dan 
+status pembayaran. 
+● Penanda status untuk membedakan pesanan belum dibayar, sudah lunas, atau 
+dibatalkan. 
+● Tombol membuka detail pesanan yang dipilih. 
+Screen 4 — Kasir: Detail Pesanan dan Pembayaran 
+● Identitas pelanggan dan nomor pesanan. 
+● Daftar barang, harga satuan, kuantitas, subtotal, dan total pembayaran. 
+● Metode pembayaran yang tersedia, dengan tunai sebagai default jika disepakati untuk 
+versi awal. 
+● Kolom nominal uang yang diterima dan perhitungan kembalian otomatis untuk 
+pembayaran tunai. 
+● Tombol konfirmasi pembayaran. 
+● Peringatan jika pembayaran tidak mencukupi atau pesanan sudah dibayar/dibatalkan. 
+Screen 5 — Kasir: Pembayaran Berhasil 
+● Status pembayaran berhasil. 
+● Nomor transaksi, nomor pesanan, dan nama pelanggan. 
+● Total pembayaran dan metode pembayaran. 
+● Nominal uang yang diterima serta kembalian jika menggunakan pembayaran tunai. 
+● Informasi atau tindakan untuk mencetak atau mengunduh bukti pembayaran jika fitur 
+tersedia. 
+● Tombol kembali ke halaman pencarian pesanan. 
+3.4 Acceptance Criteria Awal 
+● AC-01 — Pencarian Barang oleh Sales. Sales dapat mencari barang berdasarkan 
+nama, kode barang, atau SKU dan memilih barang untuk dimasukkan ke pesanan. 
+● AC-02 — Pembuatan Pesanan. Sales dapat menentukan kuantitas, memasukkan data 
+pelanggan, dan melihat harga satuan, subtotal, serta total sebelum mengirim pesanan. 
+● AC-03 — Pengiriman Pesanan. Setelah pesanan disimpan dan dikirim sales, sistem 
+menghasilkan nomor pesanan dan membuat pesanan tersedia pada halaman pencarian 
+kasir. 
+● AC-04 — Pencarian Pesanan oleh Kasir. Kasir dapat menemukan pesanan 
+berdasarkan nama atau nomor telepon pelanggan dan melihat informasi untuk 
+memastikan pesanan yang dipilih benar. 
+● AC-05 — Detail Pesanan. Sistem menampilkan detail barang, kuantitas, harga satuan, 
+subtotal, dan total sesuai pesanan sales. Kasir tidak perlu memasukkan ulang barang. 
+● AC-06 — Validasi Status Pesanan. Sistem membedakan pesanan Menunggu 
+Pembayaran, Lunas, dan Dibatalkan. Pesanan yang sudah lunas atau dibatalkan tidak 
+dapat diproses sebagai pembayaran baru. 
+● AC-07 — Pembayaran Tunai. Jika pembayaran tunai digunakan, sistem menyediakan 
+kolom nominal uang yang diterima, menghitung kembalian dengan benar, dan menolak 
+pembayaran apabila uang kurang dari total. 
+● AC-08 — Konfirmasi Pembayaran. Sistem hanya menampilkan pembayaran berhasil 
+setelah backend mengonfirmasi bahwa pembayaran telah tersimpan. 
+● AC-09 — Pembaruan Status Pesanan. Setelah pembayaran berhasil, status pesanan 
+diperbarui menjadi Lunas dan perubahan dapat dilihat oleh sales maupun kasir. 
+● AC-10 — Pencegahan Pembayaran Ganda. Sistem mencegah pesanan yang sama 
+dicatat sebagai pembayaran berhasil lebih dari sekali, termasuk saat permintaan dikirim 
+ulang atau terjadi gangguan jaringan. 
+● AC-11 — Ringkasan Pembayaran. Setelah pembayaran berhasil, kasir dapat melihat 
+nomor transaksi, nomor pesanan, nama pelanggan, total pembayaran, metode 
+pembayaran, serta nominal uang dan kembalian jika tunai. 
+3.5 Kebutuhan Non-Fungsional 
+1. Kinerja Sistem. Pencarian barang, pencarian pesanan, dan perpindahan antar layar 
+harus memberikan respons cepat agar pelayanan pelanggan berjalan lancar. 
+2. Validasi Data. Sistem harus melakukan validasi pada frontend dan backend terhadap 
+kuantitas barang, nominal pembayaran, status pesanan, dan ketersediaan stok. 
+3. Keandalan Transaksi. Sistem harus mencegah pembayaran atau pencatatan transaksi 
+yang sama lebih dari sekali ketika kasir mengkonfirmasi berulang kali atau terjadi 
+keterlambatan jaringan. 
+4. Penanganan Kesalahan. Sistem harus menampilkan pesan kesalahan yang jelas dan 
+menyediakan pemulihan yang aman, misalnya ketika penyimpanan pesanan atau 
+pembayaran gagal atau koneksi terputus. 
+5. Keamanan dan Hak Akses. Hak akses dan perlindungan data harus mengikuti 
+autentikasi serta otorisasi aplikasi. Hak akses sales dan kasir dibedakan sesuai 
+tanggung jawab. 
+6. Konsistensi Data Pesanan. Data pesanan yang dibuat sales harus ditampilkan secara 
+konsisten pada halaman kasir. Perubahan status pesanan dan pembayaran harus 
+diperbarui agar kedua peran melihat informasi yang sesuai. 
